@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+.tile {
+  will-change: transform, opacity;
+  animation: tile-scatter 6s cubic-bezier(0.65, 0, 0.35, 1) var(--delay)
+    infinite;
+}
+
+.rule {
+  animation: rule-draw 6s ease-in-out infinite;
+}
+
+.tag {
+  animation: fade-tag 6s ease-in-out infinite;
+}
+
+@keyframes tile-scatter {
+  0% {
+    transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--sx) * 1.5), calc(var(--sy) * 1.5))
+      rotate(calc(var(--sr) * 1.5)) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes rule-draw {
+  0%,
+  30% {
+    width: 0;
+    opacity: 0;
+  }
+  45% {
+    width: 100%;
+    opacity: 1;
+  }
+  75% {
+    width: 100%;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-tag {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
