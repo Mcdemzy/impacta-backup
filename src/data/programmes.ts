@@ -1,6 +1,7 @@
 import type { Programme } from '../types/content'
 
 export const lagosAfterDark: Programme = {
+  browseType: 'Series',
   id: 'lagos-after-dark',
   slug: 'lagos-after-dark',
   title: 'Lagos After Dark',

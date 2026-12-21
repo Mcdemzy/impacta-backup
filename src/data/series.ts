@@ -27,6 +27,7 @@ export const crownOfIbadan: Series = {
           duration: '42:10',
           thumbnail: '/images/posters/crown-s1e1.webp',
           seasonId: 'crown-of-ibadan-s1',
+          chapters: [],
         },
         {
           id: 'crown-s1e2',
@@ -36,6 +37,7 @@ export const crownOfIbadan: Series = {
           duration: '45:20',
           thumbnail: '/images/posters/crown-s1e2.webp',
           seasonId: 'crown-of-ibadan-s1',
+          chapters: [],
         },
         {
           id: 'crown-s1e3',
@@ -45,6 +47,7 @@ export const crownOfIbadan: Series = {
           duration: '38:42',
           thumbnail: '/images/posters/crown-s1e3.webp',
           seasonId: 'crown-of-ibadan-s1',
+          chapters: [],
         },
         {
           id: 'crown-s1e4',
@@ -54,6 +57,7 @@ export const crownOfIbadan: Series = {
           duration: '40:12',
           thumbnail: '/images/posters/crown-s1e4.webp',
           seasonId: 'crown-of-ibadan-s1',
+          chapters: [],
         },
         {
           id: 'crown-s1e5',
@@ -63,6 +67,7 @@ export const crownOfIbadan: Series = {
           duration: '43:20',
           thumbnail: '/images/posters/crown-s1e5.webp',
           seasonId: 'crown-of-ibadan-s1',
+          chapters: [],
         },
       ],
     },
