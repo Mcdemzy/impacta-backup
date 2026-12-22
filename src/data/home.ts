@@ -10,28 +10,28 @@ export const homeChannels = [
     id: 'channel-vivart',
     label: 'Channel Vivart',
     blurb: 'Documentaries, original content and cultural experiences.',
-    image: '/images/heroes/channel-vivart-card.webp',
+    image: '/images/heroes/channel-vivart-card.png',
     href: '/channel-vivart',
   },
   {
     id: 'vivart-originals',
     label: 'Vivart Originals',
     blurb: 'Original films, series and scripts developed in-house.',
-    image: '/images/heroes/vivart-originals-card.webp',
+    image: '/images/heroes/vivart-originals-card.png',
     href: '/originals',
   },
   {
     id: 'initiatives',
     label: 'Initiatives',
     blurb: 'Programmes creating real-world impact.',
-    image: '/images/heroes/initiatives-card.webp',
+    image: '/images/heroes/initiatives-card.png',
     href: '/initiatives',
   },
   {
     id: 'stories',
     label: 'Stories',
     blurb: 'Articles, ideas and perspectives that shape culture.',
-    image: '/images/heroes/stories-card.webp',
+    image: '/images/heroes/stories-card.png',
     href: '/stories',
   },
 ] as const
@@ -45,22 +45,22 @@ export const homePillars: ChannelPillar[] = [
 ]
 
 export const homeFeatured = [
-  { id: 'f1', title: 'Lagos After Dark', meta: 'Documentary · Channel Vivart', image: '/images/posters/lad-e2.webp', href: '/channel-vivart/lagos-after-dark/the-bridge' },
-  { id: 'f2', title: 'The Paper Kite', meta: 'Animation · Vivart Originals', image: '/images/posters/paper-kite.webp', href: '/channel-vivart/the-paper-kite/the-paper-kite' },
-  { id: 'f3', title: 'Festival of Masks', meta: 'Culture · Channel Vivart', image: '/images/heroes/festival-of-masks.webp', href: '/channel-vivart' },
-  { id: 'f4', title: 'Sound of the City', meta: 'Music · Channel Vivart', image: '/images/heroes/sound-of-the-city.webp', href: '/channel-vivart' },
+  { id: 'f1', title: 'Lagos After Dark', meta: 'Documentary · Channel Vivart', image: '/images/heroes/stories-card.png', href: '/channel-vivart/lagos-after-dark/the-bridge' },
+  { id: 'f2', title: 'The Paper Kite', meta: 'Animation · Vivart Originals', image: '/images/heroes/initiatives-card.png', href: '/channel-vivart/the-paper-kite/the-paper-kite' },
+  { id: 'f3', title: 'Festival of Masks', meta: 'Culture · Channel Vivart', image: '/images/heroes/vivart-originals-card.png', href: '/channel-vivart' },
+  { id: 'f4', title: 'Sound of the City', meta: 'Music · Channel Vivart', image: '/images/heroes/channel-vivart-card.png', href: '/channel-vivart' },
 ]
 
 export const homeVivartChannelStrip = [
-  { id: 'vc1', title: 'Young Builders', meta: 'Education · Experience', image: '/images/heroes/young-builders.webp', href: '/channel-vivart' },
-  { id: 'vc2', title: 'Festival of Masks', meta: 'Culture · Live Experience', image: '/images/heroes/festival-of-masks.webp', href: '/channel-vivart' },
+  { id: 'vc1', title: 'Young Builders', meta: 'Education · Experience', image: '/images/heroes/channel-vivart-card.png', href: '/channel-vivart' },
+  { id: 'vc2', title: 'Festival of Masks', meta: 'Culture · Live Experience', image: '/images/heroes/initiatives-card.png', href: '/channel-vivart' },
 ]
 
 export const homeOriginals = [
-  { id: 'o1', title: 'Crown of Ibadan', meta: 'Drama series · 2026', image: '/images/posters/crown-of-ibadan.webp', href: '/originals/crown-of-ibadan' },
-  { id: 'o2', title: 'Night Shift', meta: 'Film · 2026', image: '/images/posters/night-shift.webp', href: '/channel-vivart/night-shift/night-shift' },
-  { id: 'o3', title: 'The Paper Kite', meta: 'Animation · 2026', image: '/images/posters/paper-kite.webp', href: '/channel-vivart/the-paper-kite/the-paper-kite' },
-  { id: 'o4', title: 'Firelight', meta: 'Documentary · 2027', image: '/images/posters/firelight.webp', href: '/channel-vivart/firelight/firelight' },
+  { id: 'o1', title: 'Crown of Ibadan', meta: 'Drama series · 2026', image: '/images/heroes/channel-vivart-card.png', href: '/originals/crown-of-ibadan' },
+  { id: 'o2', title: 'Night Shift', meta: 'Film · 2026', image: '/images/heroes/vivart-originals-card.png', href: '/channel-vivart/night-shift/night-shift' },
+  { id: 'o3', title: 'The Paper Kite', meta: 'Animation · 2026', image: '/images/heroes/initiatives-card.png', href: '/channel-vivart/the-paper-kite/the-paper-kite' },
+  { id: 'o4', title: 'Firelight', meta: 'Documentary · 2027', image: '/images/heroes/stories-card.png', href: '/channel-vivart/firelight/firelight' },
 ]
 
 export const homeInitiatives = [

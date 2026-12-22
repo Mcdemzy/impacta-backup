@@ -47,7 +47,7 @@ export function MobileNavDrawer({ open, onClose }: Props) {
         </button>
       </div>
 
-      <nav aria-label="Mobile primary" className="container-page flex-1 overflow-y-auto py-8">
+      <nav aria-label="Mobile primary" className="container-page flex-1 overflow-y-auto py-12">
         <ul className="flex flex-col gap-1">
           {primaryNav.map((item) => (
             <li key={item.href}>
