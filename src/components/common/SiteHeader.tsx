@@ -15,10 +15,10 @@ export function SiteHeader({ variant = "impacta" }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-base/80 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-base/20 backdrop-blur-md">
+      <div className="container-page flex h-20 items-center justify-between gap-6">
         <Link to={ROUTES.home} className="shrink-0">
-          <Logo variant={variant} />
+          <Logo variant={variant} className="scale-125"/>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">

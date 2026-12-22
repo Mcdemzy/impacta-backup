@@ -6,7 +6,7 @@
    ============================================================ */
 @theme {
   /* Surfaces */
-  --color-base: #0A0A0B;
+  --color-base: #0A0A0A;
   --color-surface: #141416;
   --color-elevated: #1C1C1F;
 
@@ -76,7 +76,7 @@
    Custom utilities
    ============================================================ */
 @utility container-page {
-  @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-16;
 }
 
 /* ============================================================
