@@ -6,32 +6,32 @@
    ============================================================ */
 @theme {
   /* Surfaces */
-  --color-base: #0A0A0A;
+  --color-base: #0a0a0a;
   --color-surface: #141416;
-  --color-elevated: #1C1C1F;
+  --color-elevated: #1c1c1f;
 
   /* Borders */
   --color-border-subtle: #242427;
-  --color-border-strong: #2E2E33;
+  --color-border-strong: #2e2e33;
 
   /* Accent */
-  --color-accent: #FF5C00;
-  --color-accent-hover: #FF7A33;
+  --color-accent: #ff5c00;
+  --color-accent-hover: #ff7a33;
   --color-accent-muted: rgba(255, 92, 0, 0.12);
 
   /* Text */
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B4B4B8;
-  --color-text-muted: #7A7A80;
-  --color-text-disabled: #4A4A4F;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b4b4b8;
+  --color-text-muted: #7a7a80;
+  --color-text-disabled: #4a4a4f;
 
   /* Semantic */
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
 
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Radii */
   --radius-card: 12px;
@@ -42,6 +42,11 @@
 
   /* Easing — generates ease-out-expo */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans:
+    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
 }
 
 /* ============================================================
@@ -69,6 +74,10 @@
   ::selection {
     background: rgba(255, 92, 0, 0.35);
     color: #ffffff;
+  }
+
+   h1, h2, h3 {
+    font-family: var(--font-display);
   }
 }
 
@@ -119,7 +128,8 @@
    ============================================================ */
 .tile {
   will-change: transform, opacity;
-  animation: tile-scatter 6s cubic-bezier(0.65, 0, 0.35, 1) var(--delay) infinite;
+  animation: tile-scatter 6s cubic-bezier(0.65, 0, 0.35, 1) var(--delay)
+    infinite;
 }
 
 .rule {
@@ -150,7 +160,8 @@
     opacity: 1;
   }
   100% {
-    transform: translate(calc(var(--sx) * 1.5), calc(var(--sy) * 1.5)) rotate(calc(var(--sr) * 1.5)) scale(0.65);
+    transform: translate(calc(var(--sx) * 1.5), calc(var(--sy) * 1.5))
+      rotate(calc(var(--sr) * 1.5)) scale(0.65);
     opacity: 0;
   }
 }
@@ -194,5 +205,12 @@
   100% {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+@layer utilities {
+  /* Channel card hover border — driven by --card-color set inline */
+  .channel-card:hover {
+    border-color: var(--card-color);
   }
 }

@@ -1,34 +1,50 @@
 import { useEffect, useRef, useState } from 'react'
 
-export function useInView<T extends HTMLElement = HTMLDivElement>(options?: IntersectionObserverInit) {
+interface UseInViewOptions extends IntersectionObserverInit {
+  /** If true, only triggers on the first entry and then disconnects. Default: false (re-triggers every entry). */
+  once?: boolean
+}
+
+export function useInView<T extends HTMLElement = HTMLDivElement>(
+  options: UseInViewOptions = {}
+) {
+  const { once = false, ...observerInit } = options
   const ref = useRef<T | null>(null)
-  const [inView, setInView] = useState(false)
+  const [inView, setInView] = useState(() =>
+    typeof window !== 'undefined' &&
+    (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  )
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
+
     if (
       typeof window === 'undefined' ||
       !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      const timeout = window.setTimeout(() => setInView(true), 0)
-      return () => window.clearTimeout(timeout)
+      return
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setInView(true)
-            observer.unobserve(entry.target)
+            if (once) observer.unobserve(entry.target)
+          } else if (!once) {
+            setInView(false)
           }
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px', ...options }
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px', ...observerInit }
     )
+
     observer.observe(el)
     return () => observer.disconnect()
-  }, [options])
+  }, [once, observerInit.threshold, observerInit.rootMargin, observerInit.root])
 
   return { ref, inView }
 }
