@@ -6,6 +6,7 @@ import { RouteLoading } from './components/common/RouteLoading'
 import { ToastProvider } from './components/feedback/ToastProvider'
 
 const Home = lazy(() => import('./pages/home'))
+const Explore = lazy(() => import('./pages/explore'))
 const SeriesDetail = lazy(() => import('./pages/originals/[series]'))
 const ChannelVivartBrowse = lazy(() => import('./pages/channel-vivart'))
 const Video = lazy(() => import('./pages/video'))
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { index: true, element: withSuspense(<Home />) },
+      { path: 'explore', element: withSuspense(<Explore />) },
       { path: 'originals/:series', element: withSuspense(<SeriesDetail />) },
       { path: 'channel-vivart', element: withSuspense(<ChannelVivartBrowse />) },
       { path: 'channel-vivart/:programme/:ep', element: withSuspense(<Video />) },
