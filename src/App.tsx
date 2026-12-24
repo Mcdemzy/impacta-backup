@@ -12,6 +12,7 @@ const ChannelVivartBrowse = lazy(() => import('./pages/channel-vivart'))
 const Video = lazy(() => import('./pages/video'))
 const Initiatives = lazy(() => import('./pages/initiatives'))
 const Waitlist = lazy(() => import('./pages/waitlist'))
+const About = lazy(() => import('./pages/about'))
 const NotFound = lazy(() => import('./pages/not-found'))
 
 const AdminSignIn = lazy(() => import('./pages/admin/AdminSignIn'))
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: 'channel-vivart/:programme/:ep', element: withSuspense(<Video />) },
       { path: 'initiatives', element: withSuspense(<Initiatives />) },
       { path: 'waitlist', element: withSuspense(<Waitlist />) },
+      { path: 'about', element: withSuspense(<About />) },
       { path: '*', element: withSuspense(<NotFound />) },
     ],
   },

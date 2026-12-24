@@ -28,7 +28,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 }
 
 const base =
-  'inline-flex items-center justify-center font-semibold transition-all duration-200 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center justify-center font-semibold transition-all duration-200 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-base disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer'
 
 function buttonClasses(
   variant: ButtonVariant = 'primary',
