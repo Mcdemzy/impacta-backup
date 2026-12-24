@@ -1,21 +1,30 @@
-// components/common/MobileNavDrawer.tsx
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { ButtonLink } from '../../components/ui/Button'
-import { Logo } from '../../components/ui/Logo'
+import { ButtonLink } from '../ui/Button'
+import { Logo } from '../ui/Logo'
 import { primaryNav } from '../../constants/nav'
 import { ROUTES } from '../../constants/routes'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { getSectionFromPath, SECTION_CONFIG } from '../../constants/section'
 
 interface Props {
   open: boolean
   onClose: () => void
 }
 
+const socials = [
+  { id: 'instagram', href: 'https://instagram.com', label: 'Instagram' },
+  { id: 'youtube', href: 'https://youtube.com', label: 'YouTube' },
+  { id: 'x', href: 'https://x.com', label: 'X' },
+  { id: 'linkedin', href: 'https://linkedin.com', label: 'LinkedIn' },
+] as const
+
 export function MobileNavDrawer({ open, onClose }: Props) {
   useLockBodyScroll(open)
   const trapRef = useFocusTrap(open)
+  const { pathname } = useLocation()
+  const config = SECTION_CONFIG[getSectionFromPath(pathname)]
 
   useEffect(() => {
     if (!open) return
@@ -32,42 +41,118 @@ export function MobileNavDrawer({ open, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
-      className="fixed inset-0 z-50 flex flex-col bg-base lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col bg-base lg:hidden h-fit"
     >
+      {/* Top bar */}
       <div className="container-page flex h-16 items-center justify-between border-b border-border-subtle">
-        <Logo />
+        <Logo variant={config.logoVariant} />
         <button
           onClick={onClose}
           aria-label="Close menu"
           className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-elevated hover:text-white"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <nav aria-label="Mobile primary" className="container-page flex-1 overflow-y-auto py-12">
-        <ul className="flex flex-col gap-1">
+      {/* Nav list */}
+      <nav aria-label="Mobile primary" className="flex-1 overflow-y-auto">
+        <ul className="container-page flex flex-col divide-y divide-border-subtle">
+          {/* Home row (accent orange) */}
+          <li>
+            <Link
+              to={ROUTES.home}
+              onClick={onClose}
+              className="flex items-center justify-between py-4 text-lg font-medium text-accent"
+            >
+              Home
+              <span className="text-text-muted" aria-hidden="true">
+                <ArrowUpRightSmall />
+              </span>
+            </Link>
+          </li>
+
           {primaryNav.map((item) => (
             <li key={item.href}>
               <Link
                 to={item.href}
                 onClick={onClose}
-                className="block rounded-lg px-3 py-3 text-lg font-medium text-white transition-colors hover:bg-elevated"
+                className="flex items-center justify-between py-4 text-lg font-medium text-white transition-colors hover:text-accent"
               >
                 {item.label}
+                <span className="text-text-muted" aria-hidden="true">
+                  <ArrowUpRightSmall />
+                </span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
 
+      {/* Bottom CTA + socials */}
       <div className="container-page border-t border-border-subtle py-4">
-        <ButtonLink href={ROUTES.waitlist} size="lg" className="w-full">
-          Join waitlist
+        <ButtonLink href={ROUTES.waitlist} size="lg" trailingArrow className="w-full">
+          Join the waitlist
         </ButtonLink>
+
+        <div className="mt-4 flex items-center gap-4 text-text-muted">
+          {socials.map((s) => (
+            <a
+              key={s.id}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="transition-colors hover:text-white"
+            >
+              <SocialIcon id={s.id} />
+            </a>
+          ))}
+        </div>
       </div>
     </div>
+  )
+}
+
+function ArrowUpRightSmall() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+      <path d="M7 17 17 7M9 7h8v8" />
+    </svg>
+  )
+}
+
+function SocialIcon({ id }: { id: 'instagram' | 'youtube' | 'x' | 'linkedin' }) {
+  if (id === 'instagram') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  if (id === 'youtube') {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="3" />
+        <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  if (id === 'x') {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.9 2H22l-7.4 8.4L23 22h-6.8l-5.3-6.9L4.8 22H1.7l7.9-9L1.3 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z" />
+      </svg>
+    )
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v1" />
+    </svg>
   )
 }

@@ -8,8 +8,10 @@ import { ToastProvider } from './components/feedback/ToastProvider'
 const Home = lazy(() => import('./pages/home'))
 const Explore = lazy(() => import('./pages/explore'))
 const SeriesDetail = lazy(() => import('./pages/originals/[series]'))
-const ChannelVivartBrowse = lazy(() => import('./pages/channel-vivart'))
-const Video = lazy(() => import('./pages/video'))
+const ChannelVivartLanding = lazy(() => import('./pages/channel-vivart'))
+const ChannelVivartBrowsePage = lazy(() => import('./pages/channel-vivart/browse'))
+const ChannelVivartVideo = lazy(() => import('./pages/channel-vivart/[programme]/[ep]'))
+// const Video = lazy(() => import('./pages/video'))
 const Initiatives = lazy(() => import('./pages/initiatives'))
 const Waitlist = lazy(() => import('./pages/waitlist'))
 const About = lazy(() => import('./pages/about'))
@@ -33,8 +35,9 @@ const router = createBrowserRouter([
       { index: true, element: withSuspense(<Home />) },
       { path: 'explore', element: withSuspense(<Explore />) },
       { path: 'originals/:series', element: withSuspense(<SeriesDetail />) },
-      { path: 'channel-vivart', element: withSuspense(<ChannelVivartBrowse />) },
-      { path: 'channel-vivart/:programme/:ep', element: withSuspense(<Video />) },
+      { path: 'channel-vivart', element: withSuspense(<ChannelVivartLanding />) },
+      { path: 'channel-vivart/browse', element: withSuspense(<ChannelVivartBrowsePage />) },
+      { path: 'channel-vivart/:programme/:ep', element: withSuspense(<ChannelVivartVideo />) },
       { path: 'initiatives', element: withSuspense(<Initiatives />) },
       { path: 'waitlist', element: withSuspense(<Waitlist />) },
       { path: 'about', element: withSuspense(<About />) },
