@@ -3,6 +3,7 @@ export const ROUTES = {
   home: '/',
   explore: '/explore',
   channelVivart: '/channel-vivart',
+channelVivartBrowse: '/channel-vivart/browse',
   originals: '/originals',
   series: (slug: string) => `/originals/${slug}`,
   video: (programme: string, episode: string) =>
