@@ -96,7 +96,7 @@ function Hero() {
           )}
         >
           {/* CHANGED: /explore → /channel-vivart — /explore route doesn't exist yet */}
-          <ButtonLink href="/channel-vivart" size="lg" trailingArrow>
+          <ButtonLink href="/explore" size="lg" trailingArrow>
             Explore Impacta
           </ButtonLink>
           <ButtonLink href="/waitlist" variant="secondary" size="lg">
@@ -249,7 +249,7 @@ function Pillars() {
             </h2>
             {/* CHANGED: was <p> with broken group-hover — now a proper Link with group */}
             <Link
-              to="/channel-vivart"
+              to="/explore"
               className="group flex shrink-0 items-center gap-1.5 text-sm text-text-secondary transition-colors hover:text-white"
             >
               Discover Impacta

@@ -1,6 +1,7 @@
 // constants/routes.ts
 export const ROUTES = {
   home: '/',
+  explore: '/explore',
   channelVivart: '/channel-vivart',
   originals: '/originals',
   series: (slug: string) => `/originals/${slug}`,
