@@ -1,58 +1,79 @@
-const LETTERS = ["I", "M", "P", "A", "C", "T", "A"];
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { PublicLayout } from './layouts/PublicLayout'
+import { AdminLayout } from './layouts/AdminLayout'
+import { RouteLoading } from './components/common/RouteLoading'
+import { ToastProvider } from './components/feedback/ToastProvider'
 
-// far-out scatter, in vw/vh-ish px. bigger than before.
-const SCATTER = [
-  { x: -46, y: -38, r: -32 },
-  { x: 28, y: -52, r: 24 },
-  { x: -44, y: 18, r: 40 },
-  { x: 38, y: -26, r: -20 },
-  { x: -34, y: 44, r: 30 },
-  { x: 48, y: 30, r: -38 },
-  { x: 18, y: 52, r: 22 },
-];
+const Home = lazy(() => import('./pages/home'))
+const Explore = lazy(() => import('./pages/explore'))
+const ChannelVivartLanding = lazy(() => import('./pages/channel-vivart'))
+const ChannelVivartBrowsePage = lazy(() => import('./pages/channel-vivart/browse'))
+const ChannelVivartVideo = lazy(() => import('./pages/channel-vivart/[programme]/[ep]'))
+const OriginalsLanding = lazy(() => import('./pages/originals'))
+const OriginalsLibrary = lazy(() => import('./pages/originals/library'))
+const OriginalsSeriesDetail = lazy(() => import('./pages/originals/[series]'))
+// const Video = lazy(() => import('./pages/video'))
+const StoriesLibrary = lazy(() => import('./pages/stories'))
+const StoryReader = lazy(() => import('./pages/stories/reader'))
+const Initiatives = lazy(() => import('./pages/initiatives'))
+const InitiativeDetail = lazy(() => import('./pages/initiatives/[slug]'))
+const Waitlist = lazy(() => import('./pages/waitlist'))
+const About = lazy(() => import('./pages/about'))
+const NotFound = lazy(() => import('./pages/not-found'))
 
-const App = () => {
+const AdminSignIn = lazy(() => import('./pages/admin/AdminSignIn'))
+const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'))
+const AdminContent = lazy(() => import('./pages/admin/AdminContent'))
+const AdminSite = lazy(() => import('./pages/admin/AdminSite'))
+const AdminWaitlist = lazy(() => import('./pages/admin/AdminWaitlist'))
+
+function withSuspense(node: React.ReactNode) {
+  return <Suspense fallback={<RouteLoading />}>{node}</Suspense>
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <PublicLayout />,
+    children: [
+      { index: true, element: withSuspense(<Home />) },
+      { path: 'explore', element: withSuspense(<Explore />) },
+      { path: 'originals', element: withSuspense(<OriginalsLanding />) },
+      { path: 'originals/library', element: withSuspense(<OriginalsLibrary />) },
+      { path: 'originals/:series', element: withSuspense(<OriginalsSeriesDetail />) },
+      { path: 'channel-vivart', element: withSuspense(<ChannelVivartLanding />) },
+      { path: 'channel-vivart/browse', element: withSuspense(<ChannelVivartBrowsePage />) },
+      { path: 'channel-vivart/:programme/:ep', element: withSuspense(<ChannelVivartVideo />) },
+      { path: 'stories', element: withSuspense(<StoriesLibrary />) },
+      { path: 'stories/:slug/:chapter', element: withSuspense(<StoryReader />) },
+      { path: 'initiatives', element: withSuspense(<Initiatives />) },
+      { path: 'initiatives/:slug', element: withSuspense(<InitiativeDetail />) },
+      { path: 'waitlist', element: withSuspense(<Waitlist />) },
+      { path: 'about', element: withSuspense(<About />) },
+      { path: '*', element: withSuspense(<NotFound />) },
+    ],
+  },
+  {
+    path: '/admin/sign-in',
+    element: withSuspense(<AdminSignIn />),
+  },
+  {
+    path: '/admin',
+    element: <AdminLayout />,
+    children: [
+      { index: true, element: withSuspense(<AdminOverview />) },
+      { path: 'content', element: withSuspense(<AdminContent />) },
+      { path: 'site', element: withSuspense(<AdminSite />) },
+      { path: 'waitlist', element: withSuspense(<AdminWaitlist />) },
+    ],
+  },
+])
+
+export default function App() {
   return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#0A0A0A] text-[#FF6B1A]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,#141414_0%,#0A0A0A_70%)]"
-      />
-
-      <div className="relative flex flex-col items-center">
-        <div
-          className="flex gap-1.5 sm:gap-3"
-          style={{ perspective: "1000px" }}
-        >
-          {LETTERS.map((letter, i) => {
-            const s = SCATTER[i];
-            return (
-              <div
-                key={i}
-                className="tile flex h-10 w-10 items-center justify-center border border-[#FF6B1A]/30 bg-[#0F0F0F] text-sm font-light min-[360px]:h-12 min-[360px]:w-12 min-[360px]:text-base sm:h-16 sm:w-16 sm:text-xl md:h-24 md:w-24 md:text-3xl"
-                style={
-                  {
-                    "--sx": `${s.x}vw`,
-                    "--sy": `${s.y}vh`,
-                    "--sr": `${s.r}deg`,
-                    "--delay": `${i * 0.15}s`,
-                  } as React.CSSProperties
-                }
-              >
-                {letter}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-10 flex flex-col items-center">
-          <span className="rule block h-px bg-[#FF6B1A]" />
-          <p className="tag mt-6 text-[10px] tracking-[0.5em] uppercase text-[#FF6B1A]/60">
-            Coming soon
-          </p>
-        </div>
-      </div>
-    </main>
-  );
-};
-export default App;
+    <ToastProvider>
+      <RouterProvider router={router} />
+    </ToastProvider>
+  )
+}
