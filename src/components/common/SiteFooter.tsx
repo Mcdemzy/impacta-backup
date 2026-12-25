@@ -1,10 +1,10 @@
 // components/common/SiteFooter.tsx
 import { Link } from 'react-router-dom'
-import { Logo } from '../../components/ui/Logo'
+import { Logo } from '../ui/Logo'
 import { ROUTES } from '../../constants/routes'
 
 const exploreLinks = [
-  { label: 'Explore Impacta', href: ROUTES.home },
+  { label: 'Explore Impacta', href: ROUTES.explore },
   { label: 'Channel Vivart', href: ROUTES.channelVivart },
   { label: 'Vivart Originals', href: ROUTES.originals },
   { label: 'Initiatives', href: ROUTES.initiatives },
@@ -28,14 +28,15 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-border-subtle bg-base">
-      <div className="container-page py-12">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-1">
-            <Logo />
-            <p className="mt-4 text-sm text-text-secondary">
+      <div className="container-page py-16">
+        <div className="grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr]">
+          {/* Brand column */}
+          <div>
+            <Logo size="lg" />
+            <p className="mt-6 max-w-sm text-xl font-semibold leading-tight text-white">
               We are here to create. To inspire. To build. To make a difference.
             </p>
-            <p className="mt-4 text-xs text-text-muted">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-text-muted">
               An ecosystem by Vivart Communications and Allied Services Limited.
             </p>
           </div>
@@ -45,13 +46,14 @@ export function SiteFooter() {
           <FooterColumn title="Follow" links={socialLinks} external />
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-border-subtle pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* Bottom bar */}
+        <div className="mt-14 flex flex-col gap-3 border-t border-border-subtle pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Vivart Communications and Allied Services Limited</p>
-          <div className="flex items-center gap-4">
-            <Link to={ROUTES.privacy} className="hover:text-white">
+          <div className="flex items-center gap-6">
+            <Link to={ROUTES.privacy} className="transition-colors hover:text-white">
               Privacy
             </Link>
-            <a href="#" className="hover:text-white">
+            <a href="#" className="transition-colors hover:text-white">
               Terms
             </a>
             <span>Lagos, Nigeria</span>
@@ -73,8 +75,8 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
-      <ul className="mt-4 flex flex-col gap-2">
+      <h3 className="text-sm font-medium text-text-secondary">{title}</h3>
+      <ul className="mt-5 flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.label}>
             {external ? (

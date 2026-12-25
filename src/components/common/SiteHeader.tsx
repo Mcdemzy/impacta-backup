@@ -25,13 +25,23 @@ export function SiteHeader() {
           <ul className="flex items-center gap-6">
             {primaryNav.map((item) => {
               const isUnderlined = config.underlineNavHref === item.href
+
+              // "Active" = route matches this nav item OR the section's underlined item
+              const isActive =
+                isUnderlined ||
+                pathname === item.href ||
+                pathname.startsWith(item.href + '/')
+
               return (
                 <li key={item.href}>
                   <Link
                     to={item.href}
+                    aria-current={isActive ? 'page' : undefined}
                     className={cx(
                       'relative py-1 text-sm transition-colors',
-                      isUnderlined ? 'font-semibold text-white' : 'text-text-secondary hover:text-white'
+                      isActive
+                        ? 'font-semibold text-white'
+                        : 'text-text-secondary hover:text-white'
                     )}
                   >
                     {item.label}

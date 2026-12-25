@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Badge } from '../../components/ui/Badge'
-import { initiatives, featuredInitiative } from '../../data/initiatives'
+import { ButtonLink } from '../../components/ui/Button'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
-import { Reveal } from '../../components/ui/Reveal'
-import { useToast } from '../../components/feedback/ToastProvider'
+import { useInView } from '../../hooks/useInView'
+import { ArrowRight } from '../../components/ui/icons'
 import { cx } from '../../utils/cx'
+import { initiatives, featuredInitiative } from '../../data/initiatives'
 
 const FILTERS = [
-  { id: 'all', label: 'All initiatives' },
+  { id: 'all', label: 'All' },
   { id: 'Youth & education', label: 'Youth & education' },
   { id: 'Culture', label: 'Culture' },
   { id: 'Innovation', label: 'Innovation' },
@@ -24,173 +24,262 @@ export default function InitiativesPage() {
       'Some ideas deserve more than admiration. They deserve action. Impacta Initiatives bring people, creativity, talent and innovation together.',
   })
 
-  const [activeFilter, setActiveFilter] = useState<FilterId>('all')
-  const { showToast } = useToast()
+  const [filter, setFilter] = useState<FilterId>('all')
 
   const filtered =
-    activeFilter === 'all'
+    filter === 'all'
       ? initiatives
-      : initiatives.filter((i) => i.categories.includes(activeFilter))
+      : initiatives.filter((i) => i.categories.includes(filter))
 
   return (
     <>
-      {/* Hero */}
-      <section className="container-page pt-12 pb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Initiatives</p>
-        <h1 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Possibilities in action.
-        </h1>
-        <div className="mt-4 max-w-2xl">
-          <p className="text-base font-medium text-white">
+      <IntroSection />
+      <FeaturedCard />
+      <FilterRow filter={filter} onChange={setFilter} />
+      <InitiativesGrid items={filtered} />
+      <PartnerCTA />
+    </>
+  )
+}
+
+/* ─────────────────────────  INTRO  ───────────────────────── */
+
+function IntroSection() {
+  const { ref, inView } = useInView<HTMLDivElement>()
+  return (
+    <section ref={ref} className="container-page pt-14 pb-10 sm:pt-20">
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-16">
+        <div>
+          <p className="w-fit rounded-full border border-accent/40 bg-accent-muted px-3 py-1 text-xs font-medium text-accent">
+            Initiatives
+          </p>
+
+          <h1
+            className={cx(
+              'font-display mt-5 max-w-xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl',
+              'transition-all duration-700 ease-out-expo',
+              inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+            )}
+          >
+            Possibilities in action.
+          </h1>
+        </div>
+
+        <div
+          className={cx(
+            'min-w-0 max-w-md space-y-4 pt-2 text-sm leading-relaxed text-text-secondary sm:text-[16px]',
+            'transition-all delay-100 duration-700 ease-out-expo',
+            inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+          )}
+        >
+          <p className="font-semibold text-white">
             Some ideas deserve more than admiration. They deserve action.
           </p>
-          <p className="mt-2 text-sm text-text-secondary">
+          <p>
             Impacta Initiatives bring together people, creativity, talent and innovation to
             explore opportunities, develop solutions and create meaningful experiences.
           </p>
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      {/* Featured card */}
-      <section className="container-page">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-card border border-border-subtle">
-            <img
-              src={featuredInitiative.image}
-              alt="Young women collaborating around a table"
-              loading="lazy"
-              className="h-[420px] w-full object-cover sm:h-[480px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="accent">{featuredInitiative.eligibility}</Badge>
-                <Badge variant="muted">Featured</Badge>
-              </div>
-              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-                {featuredInitiative.name} · {featuredInitiative.cohort}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-white/80">
-                {featuredInitiative.blurb}
-              </p>
-              <button
-                type="button"
-                onClick={() => showToast('Initiative detail pages coming soon')}
-                className="mt-4 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-              >
-                Explore {featuredInitiative.name} →
-              </button>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+/* ─────────────────────────  FEATURED CARD  ───────────────────────── */
 
-      {/* Filters */}
-      <section className="container-page mt-12">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-2xl font-semibold text-white">All initiatives</h2>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((filter) => {
-            const count =
-              filter.id === 'all'
-                ? initiatives.length
-                : initiatives.filter((i) => i.categories.includes(filter.id)).length
-            const isActive = activeFilter === filter.id
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                onClick={() => setActiveFilter(filter.id)}
-                aria-pressed={isActive}
-                className={cx(
-                  'rounded-full border px-4 py-1.5 text-sm transition-colors',
-                  isActive
-                    ? 'border-accent bg-accent-muted text-accent'
-                    : 'border-border-strong text-text-secondary hover:border-accent hover:text-white'
-                )}
-              >
-                {filter.label} ({count})
-              </button>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* Grid */}
-      <section className="container-page mt-8 pb-16">
-        {filtered.length === 0 ? (
-          <div className="rounded-card border border-border-subtle bg-surface p-10 text-center">
-            <p className="text-sm text-text-muted">No initiatives match that filter yet.</p>
-          </div>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((initiative) => (
-              <Reveal key={initiative.id}>
-                <article className="flex h-full flex-col overflow-hidden rounded-card border border-border-subtle bg-surface transition-all duration-200 ease-out-expo hover:-translate-y-0.5 hover:border-border-strong">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-elevated">
-                    <img
-                      src={initiative.image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {initiative.categories.map((cat) => (
-                        <Badge key={cat} variant="muted">
-                          {cat}
-                        </Badge>
-                      ))}
-                      {initiative.featured && <Badge variant="accent">Featured</Badge>}
-                    </div>
-                    <h3 className="mt-3 text-lg font-semibold text-white">{initiative.title}</h3>
-                    <p className="mt-2 flex-1 text-sm text-text-secondary">
-                      {initiative.description}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => showToast('Initiative detail pages coming soon')}
-                      className="mt-4 inline-flex items-center self-start text-sm text-accent transition-colors hover:text-accent-hover"
-                    >
-                      Explore initiative →
-                    </button>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+function FeaturedCard() {
+  const { ref, inView } = useInView<HTMLDivElement>()
+  const f = featuredInitiative
+  return (
+    <section ref={ref} className="container-page pb-10">
+      <div
+        className={cx(
+          'relative overflow-hidden rounded-card border border-border-subtle',
+          'transition-all duration-700 ease-out-expo',
+          inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
         )}
-      </section>
+      >
+        <img
+          src={f.image}
+          alt="Young women collaborating around a table"
+          loading="lazy"
+          className="h-[420px] w-full object-cover sm:h-[480px]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
 
-      {/* Partner CTA */}
-      <section className="container-page pb-20">
-        <div className="rounded-card border border-border-subtle bg-surface p-8 sm:p-10">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-xl font-semibold text-white">
-                Have an initiative that belongs here?
-              </h2>
-              <p className="mt-1 max-w-xl text-sm text-text-secondary">
-                We partner with schools, institutions, brands and communities. Tell us what
-                you&rsquo;re building.
-              </p>
-            </div>
-            <Link
-              to="#"
-              onClick={(e) => {
-                e.preventDefault()
-                showToast('Contact form coming soon')
-              }}
-              className="inline-flex h-11 shrink-0 items-center rounded-lg bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-            >
-              Start a conversation →
-            </Link>
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+          <div className="flex flex-wrap gap-2">
+            <span className="w-fit rounded-full border border-success/60 bg-success/10 px-3 py-1 text-xs font-medium text-success">
+              {f.eligibility}
+            </span>
+            <span className="w-fit rounded-full border border-accent/40 bg-accent-muted px-3 py-1 text-xs font-medium text-accent">
+              {f.tag}
+            </span>
+          </div>
+
+          <h2 className="font-display mt-4 text-2xl font-bold text-white sm:text-4xl">
+            {f.name} · {f.cohort}
+          </h2>
+
+          <p className="mt-2 max-w-xl text-sm text-white/80 sm:text-[16px]">{f.blurb}</p>
+
+          <div className="mt-5">
+            <ButtonLink href={`/initiatives/${f.slug}`} size="lg" trailingArrow>
+              Explore {f.name}
+            </ButtonLink>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
+  )
+}
+
+/* ─────────────────────────  FILTERS  ───────────────────────── */
+
+function FilterRow({
+  filter,
+  onChange,
+}: {
+  filter: FilterId
+  onChange: (f: FilterId) => void
+}) {
+  return (
+    <section className="container-page pb-6">
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.015em] text-white sm:text-3xl">
+          All initiatives
+        </h2>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {FILTERS.map((f) => {
+          const active = filter === f.id
+          return (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => onChange(f.id)}
+              aria-pressed={active}
+              className={cx(
+                'rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
+                active
+                  ? 'border-white bg-white text-black'
+                  : 'border-border-strong text-text-secondary hover:border-white hover:text-white'
+              )}
+            >
+              {f.label}
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+/* ─────────────────────────  GRID  ───────────────────────── */
+
+function InitiativesGrid({
+  items,
+}: {
+  items: typeof initiatives
+}) {
+  return (
+    <section className="container-page pb-12">
+      {items.length === 0 ? (
+        <div className="rounded-card border border-border-subtle bg-surface p-10 text-center">
+          <p className="text-sm text-text-muted">No initiatives match that filter yet.</p>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <InitiaveCard key={item.id} item={item} />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+
+function InitiaveCard({ item }: { item: (typeof initiatives)[number] }) {
+  const { ref, inView } = useInView<HTMLDivElement>()
+  return (
+    <Link
+      ref={ref as unknown as React.Ref<HTMLAnchorElement>}
+      to={`/initiatives/${item.slug}`}
+      className={cx(
+        'group flex h-full flex-col overflow-hidden rounded-card border border-border-subtle bg-surface transition-all duration-500 ease-out-expo',
+        'hover:-translate-y-0.5 hover:border-border-strong',
+        inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+      )}
+    >
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <img
+          src={item.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+          {item.categories.map((cat, idx) => (
+            <span
+              key={cat}
+              className={cx(
+                'rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-sm',
+                idx === 0
+                  ? 'border-accent bg-black/40 text-accent'
+                  : 'border-border-strong bg-black/40 text-text-secondary'
+              )}
+            >
+              {cat}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-xl font-semibold text-white">{item.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-text-secondary">
+          {item.description}
+        </p>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors group-hover:text-accent">
+          Explore initiative
+          <ArrowRight
+            size={14}
+            className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
+          />
+        </span>
+      </div>
+    </Link>
+  )
+}
+
+/* ─────────────────────────  PARTNER CTA  ───────────────────────── */
+
+function PartnerCTA() {
+  const { ref, inView } = useInView<HTMLDivElement>()
+  return (
+    <section ref={ref} className="container-page pb-24 pt-4">
+      <div
+        className={cx(
+          'rounded-card border border-accent/40 bg-surface p-8 sm:p-10',
+          'transition-all duration-700 ease-out-expo',
+          inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+        )}
+      >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-lg">
+            <h2 className="font-display text-2xl font-semibold leading-tight text-white sm:text-3xl">
+              Have an initiative that belongs here?
+            </h2>
+            <p className="mt-2 text-sm text-text-secondary">
+              We partner with schools, institutions, brands and communities. Tell us what
+              you&rsquo;re building.
+            </p>
+          </div>
+          <ButtonLink href="/about" size="lg" trailingArrow className="shrink-0">
+            Start a conversation
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
   )
 }

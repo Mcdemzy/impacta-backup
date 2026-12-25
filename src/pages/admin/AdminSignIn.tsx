@@ -43,11 +43,11 @@ export default function AdminSignInPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-base px-4 py-12">
       <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center">
-          <Logo size="lg" />
-        </div>
 
         <div className="rounded-card border border-border-subtle bg-surface p-6">
+        <div className="mb-1 flex justify-left">
+          <Logo size="md" />
+        </div>
           <h1 className="text-xl font-semibold text-white">Sign in to Impacta admin</h1>
           <p className="mt-1 text-sm text-text-secondary">
             This area is for the internal team only.

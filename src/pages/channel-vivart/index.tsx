@@ -79,7 +79,7 @@ function FeaturedHero() {
         <p className="mt-3 text-sm text-text-secondary">
           Documentary · 6 episodes · 2026 · 13+
         </p>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-[16px]">
           When the city switches off its lights, a different Lagos switches on.
           Six nights with the drivers, nurses, musicians and dreamers who keep
           it moving.

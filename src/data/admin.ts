@@ -1,144 +1,224 @@
-export const adminStats = {
-  published: 128,
-  viewers: '46 · 212',
-  seriesProgrammes: 6,
-  watchTime: '4,812',
+export interface AdminStat {
+  label: string
+  value: string
+  hint: string
+  hintColor: 'success' | 'accent' | 'muted'
 }
+
+export const adminStats: AdminStat[] = [
+  { label: 'Videos published', value: '128', hint: '+6 this week', hintColor: 'success' },
+  { label: 'Stories · chapters', value: '46 · 212', hint: '3 chapters in draft', hintColor: 'accent' },
+  { label: 'Active initiatives', value: '6', hint: 'Queenmaker applications open', hintColor: 'success' },
+  { label: 'Waitlist sign-ups', value: '4,812', hint: '+18% vs last week', hintColor: 'success' },
+]
+
+export type AdminContentType = 'Video' | 'Production' | 'Chapter' | 'Initiative' | 'Story'
+export type AdminContentStatus = 'Published' | 'Draft' | 'Unpublished' | 'Processing' | 'Archived'
 
 export interface AdminContentItem {
   id: string
   title: string
-  type: 'Series' | 'Documentary' | 'Film' | 'Initiative' | 'Episode'
-  status: 'Published' | 'Draft' | 'Needs review'
+  type: AdminContentType
+  destination: string // "Channel Vivart" / "Vivart Originals" / "Stories"
+  status: AdminContentStatus
   views: string
   updated: string
-  poster: string
-  live: boolean
+  gradient: string // CSS gradient for the thumbnail
 }
 
 export const adminContent: AdminContentItem[] = [
   {
     id: 'c1',
     title: 'Lagos After Dark · Ep 2',
-    type: 'Documentary',
+    type: 'Video',
+    destination: 'Channel Vivart',
     status: 'Published',
-    views: '8,420',
+    views: '12,408',
     updated: '2 Dec 2026',
-    poster: '/images/posters/lad-e2.webp',
-    live: true,
+    gradient: 'linear-gradient(135deg, #D9662C 0%, #8B3A0F 100%)',
   },
   {
     id: 'c2',
-    title: 'Bound by Silence · Season 1',
-    type: 'Series',
-    status: 'Draft',
-    views: '—',
+    title: 'Crown of Ibadan · Season 1',
+    type: 'Production',
+    destination: 'Vivart Originals',
+    status: 'Published',
+    views: '48,190',
     updated: '28 Nov 2026',
-    poster: '/images/posters/bound-by-silence.webp',
-    live: false,
+    gradient: 'linear-gradient(135deg, #4A90A4 0%, #2A5568 100%)',
   },
   {
     id: 'c3',
-    title: "The Things We Don't Say · Ep 5",
-    type: 'Series',
+    title: 'The Firelight Tales · Ch 5',
+    type: 'Chapter',
+    destination: 'Stories',
     status: 'Draft',
     views: '—',
-    updated: '26 Nov 2026',
-    poster: '/images/posters/things-we-dont-say.webp',
-    live: false,
+    updated: 'Today, 09:14',
+    gradient: 'linear-gradient(135deg, #8B2942 0%, #4A1522 100%)',
   },
   {
     id: 'c4',
     title: 'Queenmaker · Cohort 2',
     type: 'Initiative',
+    destination: 'Initiatives',
     status: 'Published',
-    views: '3,102',
-    updated: '22 Nov 2026',
-    poster: '/images/initiatives/queenmaker.webp',
-    live: true,
+    views: '3,902',
+    updated: '14 Oct 2026',
+    gradient: 'linear-gradient(135deg, #8B7355 0%, #4A3E2F 100%)',
   },
   {
     id: 'c5',
-    title: 'Sound Lab · S01 Ep01',
-    type: 'Documentary',
-    status: 'Published',
-    views: '12,048',
+    title: 'Festival of Masks · Ep 1',
+    type: 'Video',
+    destination: 'Channel Vivart',
+    status: 'Unpublished',
+    views: '8,210',
     updated: '20 Nov 2026',
-    poster: '/images/posters/sound-lab-1.webp',
-    live: true,
+    gradient: 'linear-gradient(135deg, #2F7D5A 0%, #1A3A2A 100%)',
   },
   {
     id: 'c6',
-    title: 'Sound Lab · Ep 2',
-    type: 'Documentary',
-    status: 'Draft',
+    title: 'The Paper Kite · Ep 1',
+    type: 'Video',
+    destination: 'Vivart Originals',
+    status: 'Processing',
     views: '—',
-    updated: '18 Nov 2026',
-    poster: '/images/posters/sound-lab-2.webp',
-    live: false,
+    updated: 'Today, 10:02',
+    gradient: 'linear-gradient(135deg, #6B3A8B 0%, #2E1A3D 100%)',
   },
   {
     id: 'c7',
-    title: 'Sound Lab · The City That Prays',
-    type: 'Documentary',
-    status: 'Draft',
-    views: '—',
-    updated: '15 Nov 2026',
-    poster: '/images/posters/sound-lab-3.webp',
-    live: false,
+    title: 'Sound of the City · Pilot',
+    type: 'Video',
+    destination: 'Channel Vivart',
+    status: 'Archived',
+    views: '1,044',
+    updated: '3 Mar 2026',
+    gradient: 'linear-gradient(135deg, #8B6B3A 0%, #3D2E1A 100%)',
   },
   {
     id: 'c8',
-    title: 'The People vs Wande',
-    type: 'Film',
-    status: 'Draft',
-    views: '—',
-    updated: '12 Nov 2026',
-    poster: '/images/posters/people-vs-wande.webp',
-    live: false,
+    title: "The River's Promise",
+    type: 'Story',
+    destination: 'Stories',
+    status: 'Published',
+    views: '6,377',
+    updated: '9 Nov 2026',
+    gradient: 'linear-gradient(135deg, #4A4A5A 0%, #2A2A3A 100%)',
   },
 ]
 
-export interface WaitlistEntry {
+export const needsAttention = [
+  {
+    id: 'n1',
+    kind: 'chapter' as const,
+    title: '3 story chapters in draft',
+    detail: 'The Firelight Tales',
+    action: 'Review',
+    href: '/admin/content',
+  },
+  {
+    id: 'n2',
+    kind: 'upload' as const,
+    title: 'the-paper-kite-ep1.mp4',
+    detail: '64% uploaded',
+    progress: 64,
+  },
+  {
+    id: 'n3',
+    kind: 'flag' as const,
+    title: '2 waitlist entries flagged',
+    detail: 'Possible duplicate, invalid email',
+    action: 'Review',
+    href: '/admin/waitlist',
+  },
+]
+
+export const homepageSlots = [
+  { id: 'h1', slot: 'Hero', title: 'Lagos After Dark', gradient: 'linear-gradient(135deg, #D9662C 0%, #8B3A0F 100%)' },
+  { id: 'h2', slot: 'Originals', title: 'Crown of Ibadan', gradient: 'linear-gradient(135deg, #4A90A4 0%, #2A5568 100%)' },
+  { id: 'h3', slot: 'Initiative', title: 'Queenmaker · Cohort 2', gradient: 'linear-gradient(135deg, #8B2942 0%, #4A1522 100%)' },
+  { id: 'h4', slot: 'Story', title: 'The Firelight Tales', gradient: 'linear-gradient(135deg, #8B7355 0%, #4A3E2F 100%)' },
+]
+
+export interface WaitlistRow {
   id: string
   name: string
+  initials: string
   email: string
+  emailInvalid?: boolean
+  interests: string
   joined: string
-  status: 'Pending' | 'Approved' | 'Invited'
-  interest: string
+  flag?: 'duplicate' | 'invalid-email'
 }
 
-export const waitlistEntries: WaitlistEntry[] = [
-  { id: 'w1', name: 'Kemi Adeyemi', email: 'kemi@example.com', joined: '2 Dec 2026', status: 'Pending', interest: 'Channel Vivart' },
-  { id: 'w2', name: 'Tunde Bakare', email: 'tunde@example.com', joined: '2 Dec 2026', status: 'Approved', interest: 'Vivart Originals' },
-  { id: 'w3', name: 'Chidi Okeke', email: 'chidi@example.com', joined: '1 Dec 2026', status: 'Invited', interest: 'Initiatives' },
-  { id: 'w4', name: 'Amina Bello', email: 'amina@example.com', joined: '1 Dec 2026', status: 'Pending', interest: 'Stories' },
-  { id: 'w5', name: 'Ifeanyi Nwosu', email: 'ifeanyi@example.com', joined: '30 Nov 2026', status: 'Approved', interest: 'Partnerships' },
-  { id: 'w6', name: 'Ngozi Eze', email: 'ngozi@example.com', joined: '29 Nov 2026', status: 'Pending', interest: 'Channel Vivart' },
+export const waitlistRows: WaitlistRow[] = [
+  { id: 'w1', name: 'Adaeze Okafor', initials: 'AO', email: 'adaeze@studio.ng', interests: 'Originals, Stories', joined: 'Today' },
+  { id: 'w2', name: 'Tunde Bello', initials: 'TB', email: 'tunde.b@gmail.com', interests: 'Initiatives', joined: 'Today' },
+  { id: 'w3', name: 'Ngozi Obi', initials: 'NO', email: 'ngozi@obi.co', interests: 'Channel Vivart', joined: 'Yesterday', flag: 'duplicate' },
+  { id: 'w4', name: 'Kelechi Udo', initials: 'KU', email: 'kelechi@@mail', interests: '—', joined: 'Yesterday', flag: 'invalid-email', emailInvalid: true },
+  { id: 'w5', name: 'Ifeoma Nwosu', initials: 'IN', email: 'ifeoma.n@yahoo.com', interests: 'Stories', joined: '16 Dec' },
+  { id: 'w6', name: 'Samuel Adeyemi', initials: 'SA', email: 'sam.adeyemi@uni.edu.ng', interests: 'Initiatives, Originals', joined: '16 Dec' },
+  { id: 'w7', name: 'Halima Bako', initials: 'HB', email: 'halima@bako.studio', interests: 'Channel Vivart', joined: '15 Dec' },
+  { id: 'w8', name: 'Chidi Eze', initials: 'CE', email: 'chidi.eze@gmail.com', interests: 'Everything', joined: '15 Dec' },
 ]
 
 export const waitlistStats = {
   total: '4,812',
   thisWeek: '312',
-  today: '2',
+  flagged: 2,
 }
 
-export const homepageFeatured = [
-  { id: 'f1', title: 'Lagos After Dark · Ep 2', subtitle: 'Hero banner', image: '/images/posters/lad-e2.webp' },
-  { id: 'f2', title: 'Crown of Ibadan', subtitle: 'Secondary slot', image: '/images/posters/crown-of-ibadan.webp' },
-  { id: 'f3', title: 'Queenmaker · Cohort 2', subtitle: 'Secondary slot', image: '/images/initiatives/queenmaker.webp' },
-  { id: 'f4', title: 'Sound Lab', subtitle: 'Secondary slot', image: '/images/initiatives/sound-lab.webp' },
-]
+export const pageTextSections = [
+  { id: 'home', label: 'Home' },
+  { id: 'explore', label: 'Explore Impacta' },
+  { id: 'about', label: 'About Us' },
+  { id: 'channel-vivart', label: 'Channel Vivart' },
+  { id: 'originals', label: 'Vivart Originals' },
+  { id: 'stories', label: 'Stories' },
+  { id: 'initiatives', label: 'Initiatives' },
+  { id: 'waitlist', label: 'Join the Waitlist' },
+  { id: 'contact', label: 'Contact & Partnerships' },
+] as const
 
-export const needsAttention = [
-  { id: 'n1', kind: 'Comment', message: 'A new comment needs a reply', linkedTo: 'Lagos After Dark · Ep 2', time: '2h ago' },
-  { id: 'n2', kind: 'Flag', message: 'A contributor flagged an upload', linkedTo: 'The City After Dark', time: '5h ago' },
-  { id: 'n3', kind: 'Comment', message: 'A comment needs a reply', linkedTo: 'Crown of Ibadan · Ep 1', time: '1d ago' },
-]
-
-export const siteTextDefaults = {
-  aboutPage:
-    'Impacta is an evolving ecosystem of creativity, stories, productions, initiatives and opportunities.',
-  contactPage:
-    'We partner with schools, institutions, brands and communities. Tell us what you are building.',
+export const pageTextFields: Record<string, { label: string; value: string; multiline?: boolean }[]> = {
+  home: [
+    { label: 'Hero headline', value: 'Imagination leads. Possibilities unfold.' },
+    { label: 'Hero introduction', value: 'A world of ideas, stories, creativity, culture and innovation. Discover extraordinary experiences, every day.', multiline: true },
+    { label: 'Pillars heading', value: 'Five pillars. Infinite possibilities.' },
+    { label: 'Waitlist invitation', value: 'Be first through the door when Impacta opens.' },
+  ],
+  explore: [
+    { label: 'Hero headline', value: 'A world of possibilities. One connected ecosystem.' },
+    { label: 'Intro', value: 'Impacta is an ideas-to-impact ecosystem built around imagination.', multiline: true },
+  ],
+  about: [
+    { label: 'Headline', value: 'Let’s create something meaningful.' },
+    { label: 'Intro', value: 'We welcome conversations with individuals, organisations, institutions, creators and potential partners.', multiline: true },
+  ],
+  'channel-vivart': [
+    { label: 'Hero headline', value: 'Channel Vivart. Stories in motion.' },
+    { label: 'Intro', value: 'Programmes, entertainment, documentaries, educational productions and cultural showcases.', multiline: true },
+  ],
+  originals: [
+    { label: 'Hero headline', value: 'Vivart Originals. Made to be different.' },
+    { label: 'Intro', value: 'Every production should have a reason to exist and a story worth telling.', multiline: true },
+  ],
+  stories: [
+    { label: 'Hero headline', value: 'Open a story. Enter another world.' },
+    { label: 'Intro', value: 'Stories entertain, challenge, preserve memories, expand perspectives and help us understand one another.', multiline: true },
+  ],
+  initiatives: [
+    { label: 'Hero headline', value: 'Possibilities in action.' },
+    { label: 'Intro', value: 'Some ideas deserve more than admiration. They deserve action.', multiline: true },
+  ],
+  waitlist: [
+    { label: 'Hero headline', value: "Don't just watch what's next. Be part of it." },
+    { label: 'Intro', value: 'Impacta is an evolving ecosystem of creativity, stories, productions, initiatives and opportunities.', multiline: true },
+  ],
+  contact: [
+    { label: 'Headline', value: 'Send an enquiry' },
+    { label: 'Reply note', value: 'We reply within 3 working days.' },
+  ],
 }

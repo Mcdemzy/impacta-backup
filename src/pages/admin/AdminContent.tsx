@@ -1,126 +1,234 @@
 import { useMemo, useState } from 'react'
-import { Badge } from '../../components/ui/Badge'
-import { Button } from '../../components/ui/Button'
-import { NewVideoModal } from '../../components/admin/NewVideoModal'
-import { adminContent } from '../../data/admin'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
+import { GradientThumb } from '../../components/admin/GradientThumb'
+import { StatusChip } from '../../components/admin/StatusChip'
+import { NewVideoDrawer } from '../../components/admin/NewVideoDrawer'
+import {
+  adminContent,
+  type AdminContentItem,
+  type AdminContentStatus,
+} from '../../data/admin'
 import { cx } from '../../utils/cx'
-import type { AdminContentItem } from '../../data/admin'
 
-const TABS = [
-  { id: 'all', label: 'All' },
-  { id: 'published', label: 'Published' },
-  { id: 'draft', label: 'Draft' },
+const TYPE_TABS = [
+  { id: 'all', label: 'All', count: 214 },
+  { id: 'Video', label: 'Videos', count: 128 },
+  { id: 'Production', label: 'Productions', count: 9 },
+  { id: 'Story', label: 'Stories', count: 46 },
+  { id: 'Initiative', label: 'Initiatives', count: 6 },
 ] as const
 
-type TabId = (typeof TABS)[number]['id']
+const STATUS_FILTERS: ('all' | AdminContentStatus)[] = [
+  'all',
+  'Published',
+  'Draft',
+  'Unpublished',
+  'Archived',
+]
 
 export default function AdminContentPage() {
   useDocumentMeta({ title: 'Content — Impacta admin' })
-  const [tab, setTab] = useState<TabId>('all')
+
+  const [typeFilter, setTypeFilter] = useState<(typeof TYPE_TABS)[number]['id']>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | AdminContentStatus>('all')
+  const [query, setQuery] = useState('')
   const [newOpen, setNewOpen] = useState(false)
 
   const filtered = useMemo(() => {
-    if (tab === 'all') return adminContent
-    if (tab === 'published') return adminContent.filter((c) => c.status === 'Published')
-    return adminContent.filter((c) => c.status === 'Draft')
-  }, [tab])
+    const q = query.trim().toLowerCase()
+    return adminContent.filter((item) => {
+      if (typeFilter !== 'all' && item.type !== typeFilter) return false
+      if (statusFilter !== 'all' && item.status !== statusFilter) return false
+      if (!q) return true
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.destination.toLowerCase().includes(q)
+      )
+    })
+  }, [typeFilter, statusFilter, query])
 
   return (
-    <>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-white">Content</h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            Every series, programme, film and episode across Impacta.
-          </p>
+    <div className="mx-auto max-w-7xl">
+      <div className="rounded-card border border-border-subtle bg-surface">
+        {/* Type tabs */}
+        <div className="flex flex-wrap gap-6 border-b border-border-subtle px-5 pt-4">
+          {TYPE_TABS.map((tab) => {
+            const active = typeFilter === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setTypeFilter(tab.id)}
+                className={cx(
+                  'relative pb-3 text-sm transition-colors',
+                  active
+                    ? 'font-semibold text-white'
+                    : 'text-text-secondary hover:text-white'
+                )}
+              >
+                {tab.label}{' '}
+                <span className={cx('ml-1 text-xs', active ? 'text-accent' : 'text-text-muted')}>
+                  {tab.count}
+                </span>
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-px left-0 right-0 h-0.5 bg-accent"
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
-        <Button size="md" onClick={() => setNewOpen(true)}>
-          + New video
-        </Button>
-      </div>
 
-      <div className="mb-4 flex flex-wrap gap-2">
-        {TABS.map((t) => {
-          const count =
-            t.id === 'all'
-              ? adminContent.length
-              : adminContent.filter(
-                  (c) =>
-                    (t.id === 'published' && c.status === 'Published') ||
-                    (t.id === 'draft' && c.status === 'Draft')
-                ).length
-          const isActive = tab === t.id
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              aria-pressed={isActive}
-              className={cx(
-                'rounded-full border px-4 py-1.5 text-sm transition-colors',
-                isActive
-                  ? 'border-accent bg-accent-muted text-accent'
-                  : 'border-border-strong text-text-secondary hover:border-accent hover:text-white'
-              )}
-            >
-              {t.label} ({count})
-            </button>
-          )
-        })}
-      </div>
+        {/* Search + status pills */}
+        <div className="flex flex-wrap items-center gap-3 border-b border-border-subtle px-5 py-4">
+          <div className="relative flex-1 sm:max-w-xs">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search titles"
+              aria-label="Search titles"
+              className="h-10 w-full rounded-md border border-border-subtle bg-elevated pl-9 pr-3 text-sm text-white placeholder:text-text-disabled focus:border-accent focus:outline-none"
+            />
+          </div>
 
-      <div className="overflow-hidden rounded-card border border-border-subtle bg-surface">
-        <div className="hidden border-b border-border-subtle px-4 py-3 text-xs uppercase tracking-wider text-text-muted sm:grid sm:grid-cols-[minmax(0,1fr)_120px_120px_100px_120px] sm:items-center sm:gap-4">
-          <span>Name</span>
+          <div className="flex flex-wrap gap-2">
+            {STATUS_FILTERS.map((status) => {
+              const active = statusFilter === status
+              const label = status === 'all' ? 'All' : status
+              return (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setStatusFilter(status)}
+                  aria-pressed={active}
+                  className={cx(
+                    'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                    active
+                      ? 'border-white bg-white text-black'
+                      : 'border-border-strong text-text-secondary hover:border-white hover:text-white'
+                  )}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setNewOpen(true)}
+            className="ml-auto hidden h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover sm:inline-flex"
+          >
+            + New video
+          </button>
+        </div>
+
+        {/* Table header */}
+        <div className="hidden grid-cols-[minmax(0,1fr)_140px_110px_100px_100px_40px] items-center gap-4 border-b border-border-subtle px-5 py-3 text-xs uppercase tracking-wider text-text-muted sm:grid">
+          <span>Title</span>
           <span>Type</span>
           <span>Status</span>
           <span>Views</span>
           <span>Updated</span>
+          <span />
         </div>
 
+        {/* Rows */}
         <ul className="divide-y divide-border-subtle">
-          {filtered.map((item) => (
-            <ContentRow key={item.id} item={item} />
-          ))}
-          {filtered.length === 0 && (
-            <li className="p-8 text-center text-sm text-text-muted">
-              No content matches this filter.
+          {filtered.length === 0 ? (
+            <li className="p-10 text-center text-sm text-text-muted">
+              No content matches those filters.
             </li>
+          ) : (
+            filtered.map((item) => <ContentRow key={item.id} item={item} />)
           )}
         </ul>
+
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t border-border-subtle px-5 py-4 text-xs text-text-muted">
+          <span>Showing 1–{filtered.length} of 214</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Previous page"
+              disabled
+              className="grid h-8 w-8 place-items-center rounded-md border border-border-strong text-text-secondary disabled:opacity-40"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-label="Next page"
+              className="grid h-8 w-8 place-items-center rounded-md border border-border-strong text-text-secondary hover:border-accent hover:text-accent"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <NewVideoModal open={newOpen} onClose={() => setNewOpen(false)} />
-    </>
+      <NewVideoDrawer open={newOpen} onClose={() => setNewOpen(false)} />
+    </div>
   )
 }
 
 function ContentRow({ item }: { item: AdminContentItem }) {
   return (
-    <li className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_120px_120px_100px_120px] sm:items-center sm:gap-4">
+    <li className="grid gap-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_140px_110px_100px_100px_40px] sm:items-center sm:gap-4">
+      {/* Title */}
       <div className="flex min-w-0 items-center gap-3">
-        <img
-          src={item.poster}
-          alt=""
-          loading="lazy"
-          className="h-10 w-16 shrink-0 rounded-md object-cover"
-        />
+        <GradientThumb gradient={item.gradient} className="h-10 w-16" />
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-white">{item.title}</p>
           <p className="text-xs text-text-muted sm:hidden">
-            {item.type} · {item.updated}
+            {item.type} · {item.destination}
           </p>
         </div>
       </div>
-      <span className="hidden text-xs text-text-secondary sm:block">{item.type}</span>
-      <span className="hidden sm:block">
-        <Badge variant={item.live ? 'success' : 'warning'}>
-          {item.live ? 'Live · Published' : 'Draft'}
-        </Badge>
+
+      {/* Type */}
+      <span className="hidden text-xs text-text-secondary sm:block">
+        {item.type} · {item.destination}
       </span>
-      <span className="hidden text-xs text-text-secondary sm:block">{item.views}</span>
+
+      {/* Status */}
+      <span className="hidden sm:block">
+        <StatusChip status={item.status} />
+      </span>
+
+      {/* Views */}
+      <span className="hidden text-xs text-text-secondary tabular-nums sm:block">
+        {item.views}
+      </span>
+
+      {/* Updated */}
       <span className="hidden text-xs text-text-muted sm:block">{item.updated}</span>
+
+      {/* Actions */}
+      <button
+        type="button"
+        aria-label="More actions"
+        className="grid h-8 w-8 place-items-center rounded-md text-text-muted transition-colors hover:bg-elevated hover:text-white"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.5" />
+          <circle cx="12" cy="12" r="1.5" />
+          <circle cx="19" cy="12" r="1.5" />
+        </svg>
+      </button>
     </li>
   )
 }
