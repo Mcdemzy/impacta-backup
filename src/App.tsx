@@ -7,12 +7,17 @@ import { ToastProvider } from './components/feedback/ToastProvider'
 
 const Home = lazy(() => import('./pages/home'))
 const Explore = lazy(() => import('./pages/explore'))
-const SeriesDetail = lazy(() => import('./pages/originals/[series]'))
 const ChannelVivartLanding = lazy(() => import('./pages/channel-vivart'))
 const ChannelVivartBrowsePage = lazy(() => import('./pages/channel-vivart/browse'))
 const ChannelVivartVideo = lazy(() => import('./pages/channel-vivart/[programme]/[ep]'))
+const OriginalsLanding = lazy(() => import('./pages/originals'))
+const OriginalsLibrary = lazy(() => import('./pages/originals/library'))
+const OriginalsSeriesDetail = lazy(() => import('./pages/originals/[series]'))
 // const Video = lazy(() => import('./pages/video'))
+const StoriesLibrary = lazy(() => import('./pages/stories'))
+const StoryReader = lazy(() => import('./pages/stories/reader'))
 const Initiatives = lazy(() => import('./pages/initiatives'))
+const InitiativeDetail = lazy(() => import('./pages/initiatives/[slug]'))
 const Waitlist = lazy(() => import('./pages/waitlist'))
 const About = lazy(() => import('./pages/about'))
 const NotFound = lazy(() => import('./pages/not-found'))
@@ -34,11 +39,16 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: withSuspense(<Home />) },
       { path: 'explore', element: withSuspense(<Explore />) },
-      { path: 'originals/:series', element: withSuspense(<SeriesDetail />) },
+      { path: 'originals', element: withSuspense(<OriginalsLanding />) },
+      { path: 'originals/library', element: withSuspense(<OriginalsLibrary />) },
+      { path: 'originals/:series', element: withSuspense(<OriginalsSeriesDetail />) },
       { path: 'channel-vivart', element: withSuspense(<ChannelVivartLanding />) },
       { path: 'channel-vivart/browse', element: withSuspense(<ChannelVivartBrowsePage />) },
       { path: 'channel-vivart/:programme/:ep', element: withSuspense(<ChannelVivartVideo />) },
+      { path: 'stories', element: withSuspense(<StoriesLibrary />) },
+      { path: 'stories/:slug/:chapter', element: withSuspense(<StoryReader />) },
       { path: 'initiatives', element: withSuspense(<Initiatives />) },
+      { path: 'initiatives/:slug', element: withSuspense(<InitiativeDetail />) },
       { path: 'waitlist', element: withSuspense(<Waitlist />) },
       { path: 'about', element: withSuspense(<About />) },
       { path: '*', element: withSuspense(<NotFound />) },

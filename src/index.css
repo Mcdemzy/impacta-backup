@@ -15,7 +15,7 @@
   --color-border-strong: #2e2e33;
 
   /* Accent */
-  --color-accent: #FF6B1A;
+  --color-accent: #ff6b1a;
   --color-accent-hover: #ff7a33;
   --color-accent-muted: rgba(255, 92, 0, 0.12);
 
@@ -47,6 +47,8 @@
     "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
     "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
 }
 
 /* ============================================================
@@ -76,7 +78,9 @@
     color: #ffffff;
   }
 
-   h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-display);
   }
 }
