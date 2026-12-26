@@ -7,6 +7,7 @@ import { ROUTES } from '../../constants/routes'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { getSectionFromPath, SECTION_CONFIG } from '../../constants/section'
+import { cx } from '../../utils/cx'
 
 interface Props {
   open: boolean
@@ -24,7 +25,8 @@ export function MobileNavDrawer({ open, onClose }: Props) {
   useLockBodyScroll(open)
   const trapRef = useFocusTrap(open)
   const { pathname } = useLocation()
-  const config = SECTION_CONFIG[getSectionFromPath(pathname)]
+  const section = getSectionFromPath(pathname)
+  const config = SECTION_CONFIG[section]
 
   useEffect(() => {
     if (!open) return
@@ -35,13 +37,15 @@ export function MobileNavDrawer({ open, onClose }: Props) {
 
   if (!open) return null
 
+  const isHomeActive = pathname === ROUTES.home
+
   return (
     <div
       ref={trapRef}
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
-      className="fixed inset-0 z-50 flex flex-col bg-base lg:hidden h-fit"
+      className="fixed inset-0 z-50 flex h-screen flex-col bg-base lg:hidden"
     >
       {/* Top bar */}
       <div className="container-page flex h-16 items-center justify-between border-b border-border-subtle">
@@ -60,34 +64,64 @@ export function MobileNavDrawer({ open, onClose }: Props) {
       {/* Nav list */}
       <nav aria-label="Mobile primary" className="flex-1 overflow-y-auto">
         <ul className="container-page flex flex-col divide-y divide-border-subtle">
-          {/* Home row (accent orange) */}
+          {/* Home row */}
           <li>
             <Link
               to={ROUTES.home}
               onClick={onClose}
-              className="flex items-center justify-between py-4 text-lg font-medium text-accent"
+              aria-current={isHomeActive ? 'page' : undefined}
+              className={cx(
+                'flex items-center justify-between py-4 text-lg font-medium transition-colors',
+                isHomeActive
+                  ? 'text-accent'
+                  : 'text-white hover:text-accent'
+              )}
             >
               Home
-              <span className="text-text-muted" aria-hidden="true">
+              <span
+                className={cx(
+                  'transition-colors',
+                  isHomeActive ? 'text-accent' : 'text-text-muted'
+                )}
+                aria-hidden="true"
+              >
                 <ArrowUpRightSmall />
               </span>
             </Link>
           </li>
 
-          {primaryNav.map((item) => (
-            <li key={item.href}>
-              <Link
-                to={item.href}
-                onClick={onClose}
-                className="flex items-center justify-between py-4 text-lg font-medium text-white transition-colors hover:text-accent"
-              >
-                {item.label}
-                <span className="text-text-muted" aria-hidden="true">
-                  <ArrowUpRightSmall />
-                </span>
-              </Link>
-            </li>
-          ))}
+          {primaryNav.map((item) => {
+            // Exact match, or nested under it
+            const isActive =
+              pathname === item.href || pathname.startsWith(item.href + '/')
+
+            return (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  onClick={onClose}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cx(
+                    'flex items-center justify-between py-4 text-lg transition-colors',
+                    isActive
+                      ? 'font-semibold text-accent'
+                      : 'font-medium text-white hover:text-accent'
+                  )}
+                >
+                  {item.label}
+                  <span
+                    className={cx(
+                      'transition-colors',
+                      isActive ? 'text-white' : 'text-text-muted'
+                    )}
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRightSmall />
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </nav>
 

@@ -2,19 +2,20 @@ import { cx } from '../../utils/cx'
 
 interface ImpactaTilesProps {
   inView: boolean
-  /** Change this key to force a replay even while still in view (e.g. if you want to re-trigger from parent). */
   replayKey?: number | string
   className?: string
 }
 
-// Slight per-letter rotation matching the reference — some lean left, some right, none too far.
 const TILE_ROTATIONS = [-4, 2, -2, 3, -3, 2, -1]
 
 export function ImpactaTiles({ inView, replayKey, className }: ImpactaTilesProps) {
   const letters = 'IMPACTA'.split('')
 
   return (
-    <div className={cx('mt-10 flex flex-wrap gap-2', className)} aria-hidden="true">
+    <div
+      className={cx('mt-8 flex flex-wrap gap-1.5 sm:mt-10 sm:gap-2', className)}
+      aria-hidden="true"
+    >
       {letters.map((letter, i) => {
         const rotation = TILE_ROTATIONS[i] ?? 0
         return (
@@ -27,8 +28,9 @@ export function ImpactaTiles({ inView, replayKey, className }: ImpactaTilesProps
                 : `translateY(14px) rotate(${rotation}deg) scale(0.96)`,
             }}
             className={cx(
-              'grid h-12 w-12 place-items-center border border-accent/50 bg-transparent',
-              'text-[16px] font-medium text-accent sm:h-16 sm:w-16 sm:text-xl',
+              // Mobile: h-9 w-9. Tablet/desktop: h-12 / h-16
+              'grid h-9 w-9 place-items-center border border-accent/50 bg-transparent sm:h-12 sm:w-12 lg:h-16 lg:w-16',
+              'text-[13px] font-medium text-accent sm:text-lg lg:text-xl',
               'will-change-transform',
               'transition-all duration-500 ease-out-expo',
               inView ? 'opacity-100' : 'opacity-0'
